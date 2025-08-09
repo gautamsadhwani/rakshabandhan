@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Raksha Bandhan Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1: #FFF7F3;
+  --bg2: #FFF0F6;
+  --purple: #8C6CF0;
+  --shadow: rgba(12,10,20,0.08);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, sans-serif;
+  background: linear-gradient(180deg,var(--bg1),var(--bg2));
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px;
+}
+
+header{
+  width:100%;
+  max-width:1100px;
+  text-align:center;
+  margin-bottom:20px;
+}
+header h1{
+  font-family: "Playfair Display", serif;
+  font-size: clamp(24px,4vw,40px);
+  color: #3b155f;
+  margin:0;
+  animation: fadeInDown 1s ease forwards;
+}
+header a{
+  display:inline-block;
+  margin-top:10px;
+  text-decoration:none;
+  background: var(--purple);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:8px;
+  font-size:14px;
+  box-shadow:0 4px 12px var(--shadow);
+  transition:transform 0.2s ease;
+}
+header a:hover{transform:translateY(-2px)}
+
+.gallery{
+  width:100%;
+  max-width:1100px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+}
+.gallery img{
+  width:100%;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.06);
+  transform: scale(0.96);
+  opacity:0;
+  transition: all 0.8s ease;
+}
+.gallery img.show{
+  transform: scale(1);
+  opacity:1;
+}
+
+@keyframes fadeInDown {
+  0%{opacity:0; transform: translateY(-20px)}
+  100%{opacity:1; transform: translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Raksha Bandhan Memories 💖</h1>
+  <a href="index.html">← Back to Home</a>
+</header>
+
+<div class="gallery">
+  <!-- Replace these image URLs with your own -->
+  <img src="./rakhi.jpg" alt="Moment 1">
+  <img src="./rakhi2.jpg" alt="Moment 2">
+  <img src="./rakhi3.jpg" alt="Moment 3">
+  <img src="./rakhi4.jpg" alt="Moment 4">
+   <img src="./rakhi5.jpg" alt="Moment 4">
+    <img src="./rakhi6.jpg" alt="Moment 4">
+</div>
+
+<script>
+// Scroll animation for images
+const imgs = document.querySelectorAll('.gallery img');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.2});
+
+imgs.forEach(img=>observer.observe(img));
+</script>
+
+</body>
+</html>
